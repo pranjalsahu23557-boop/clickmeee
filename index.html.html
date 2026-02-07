@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey!!! Nandni 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f5e6d3,#e8c9a7);
+    font-family:'Comic Sans MS',cursive;
+    overflow:hidden;
+}
+
+.box{
+    background:#fff8f0;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    width:340px;
+    position:relative;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:#5c3d2e;
+}
+
+.button-area{
+    margin-top:20px;
+    position:relative;
+    height:130px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+    position:absolute;
+    transition:0.2s;
+}
+
+#yesBtn{
+    background:#ff8fab;
+    color:white;
+    left:40px;
+    top:45px;
+}
+
+#noBtn{
+    background:#d4a373;
+    color:white;
+    left:200px; /* use left instead of right */
+    top:45px;
+}
+
+/* Heart */
+.heart{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:90px;
+    animation:pop 0.8s infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:translate(-50%,-50%) scale(1);}
+    to{transform:translate(-50%,-50%) scale(1.3);}
+}
+
+/* Flower rain */
+.flower{
+    position:fixed;
+    top:-30px;
+    font-size:22px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+    <h2>
+        Hey!! Nandni 💖 <br><br>
+        I like you... Actually I love you <br><br>
+        Will you be mine ?? 
+    </h2>
+
+    <div class="button-area" id="buttonArea">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const area = document.getElementById("buttonArea");
+const box = document.getElementById("mainBox");
+
+/* Move NO infinitely without overlapping YES */
+function moveNo(){
+
+    const areaRect = area.getBoundingClientRect();
+    const yesRect = yesBtn.getBoundingClientRect();
+
+    let x, y, overlap;
+
+    do{
+        x = Math.random() * (area.clientWidth - noBtn.offsetWidth);
+        y = Math.random() * (area.clientHeight - noBtn.offsetHeight);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        const noRect = noBtn.getBoundingClientRect();
+
+        overlap = !(
+            noRect.right < yesRect.left ||
+            noRect.left > yesRect.right ||
+            noRect.bottom < yesRect.top ||
+            noRect.top > yesRect.bottom
+        );
+
+    } while(overlap);
+}
+
+/* Desktop */
+noBtn.addEventListener("mouseenter", moveNo);
+
+/* Mobile */
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNo();
+});
+
+/* Prevent click */
+noBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    moveNo();
+});
+
+/* YES click */
+yesBtn.addEventListener("click", function(){
+
+    box.innerHTML = "";
+
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    box.appendChild(heart);
+
+    const rain = setInterval(()=>{
+        const flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌷";
+        flower.style.left = Math.random()*100 + "vw";
+        flower.style.animationDuration = (2 + Math.random()*2) + "s";
+        document.body.appendChild(flower);
+        setTimeout(()=>flower.remove(),4000);
+    },150);
+
+    setTimeout(()=>{
+        clearInterval(rain);
+        heart.remove();
+
+        box.innerHTML = `
+            <h2>Yeah I knew it 💖</h2>
+            <img src="panda.mp4" style="width:150px;border-radius:15px;margin:10px 0;">
+            <p>You just made me the happiest person</p>
+        `;
+
+        setTimeout(()=>{
+            window.open(
+                "mailto:pranjalsahu23557@gmail.com?subject=Yes!!%20I%20Love%20You%20%3C3&body=Yes!!%20%3C3%0D%0A%0D%0AWrite something for me..."
+            );
+        },3000);
+
+    },3000);
+
+});
+</script>
+
+</body>
+</html>
